@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*secret*
+*token*
+credentials*
+*.sql
+*.dump
+node_modules/
+.DS_Store
