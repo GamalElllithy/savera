@@ -124,3 +124,38 @@
   numbers/prices. Uploaded 2026-12-30 to the private GitHub repo GamalElllithy/savera on Gamal's approval (private repo only, not published). Limits unchanged (Facebook crop
   resolution, Dec 2026 offers, 50 ML price, checkout; world imagery is mood
   reference — now without readable third-party labels in the crops viewed).
+
+## Mix entrance + pink light + offers/checkout QA (2026-12-30)
+- 4 entrance variants built/recorded first (`../entrances/`, 1280×800,
+  6.0s, H.264 yuv420p): thread / drop / arch gate / two-colour curtain.
+  Gamal: gate + curtain strongest, wants stronger look + real photos.
+  Judy frame measurements applied to the mix: headline readable ≤1.9s
+  (mix measured ~1.7s in recording), first frame brand colour not black
+  (mix first frame: brightness 14.9/100, burgundy 21.7% + emerald 11.5%
+  = 33.2% brand-colour pixels, bottle photo visible; dark variants were
+  5–9 brightness), Arabic «ساڤيرا» intact on one panel (not split), arch
+  gate expands rightward only so its outline never crosses the headline/
+  paragraph (verified frames 1.5/1.7/1.9/2.2s), brand name fades before
+  copy settles. Mix recorded as `../entrances/entrance-5-mix.mp4`
+  (1280×800, 6.0s, H.264 yuv420p, 1.27MB; capture ~10fps in software
+  rendering, timestamps preserved so timing is true).
+- Headless Chromium CDP QA (`../entrances/qa-savera.mjs`): 25/26 checks —
+  offers math 4×50=1,000 saved 400 / 2×50=525 / 3×50=875 / 6×50=1,525 /
+  8×50=2,000 / 30+50=550 / 30+2×50=725; cart UI 4× Gold 50 ML shows
+  subtotal 1,400, saved −400, bundle label, total 1,000; checkout summary
+  visible with correct lines/total; back-to-cart and Esc work; theme
+  toggle persists after reload; overflow 0 at 1440/390/360 in BOTH
+  themes; reduced-motion: entrance pieces display:none, copy opacity 1,
+  animation none; zero console errors. The 1 fail is copy on `file://`
+  (clipboard denied in headless file context; UI reports it honestly) —
+  re-tested in a secure context (`../entrances/copy-test.mjs`, localhost,
+  like GitHub Pages https): COPY TEST PASS, clipboard readback =
+  "SAVERA order — ساڤيرا / 4 × Savera Gold — 50 ML — 1,400 EGP /
+  Subtotal: 1,400 EGP / You saved: 400 EGP (bundle) / Total: 1,000 EGP".
+- Screenshots in `qa-screenshots/` (01 dark hero post-entrance, 02 light
+  hero, 03 light collection, 04 cart 4×50, 05 checkout summary, 06 mobile
+  390 light) — all viewed: pink light hero/cards readable, burgundy/gold
+  identity kept, cart/summary clear, mobile arch + copy clean.
+- Limits: 50 ML 350 EGP unconfirmed, offers Dec 2026 validity, no
+  WhatsApp ordering number yet (copy-order instead), Facebook-crop
+  resolution, entrance capture fps limited by software rendering.
