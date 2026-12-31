@@ -1,0 +1,32 @@
+name: Publish SAVERA v4 (temporary)
+on:
+  push:
+    branches: [main]
+    paths: ["savera-v4-publish.zip"]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack bundle and publish
+        run: |
+          set -euo pipefail
+          test -f savera-v4-publish.zip
+          unzip -o savera-v4-publish.zip
+          test -d publish-bundle-v4
+          rm -rf __MACOSX publish-bundle-v4/__MACOSX
+          find publish-bundle-v4 -name .DS_Store -delete
+          echo "Bundle files:"
+          find publish-bundle-v4 -type f | sort
+          echo "Bundle file count: $(find publish-bundle-v4 -type f | wc -l)"
+          cp -a publish-bundle-v4/. .
+          rm -rf publish-bundle-v4 savera-v4-publish.zip .github/workflows/publish-savera-v4.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Publish SAVERA v4: LCP pass, WebP, vendored GSAP"
+          git push
