@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gamalelllithy.github.io/savera/sitemap.xml
