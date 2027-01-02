@@ -1,16 +1,13 @@
-# SAVERA · ساڤيرا
+# savera
 
-Website for the Savera perfume brand — a single-page storefront built with the
-brand's own photography and identity.
+SAVERA — perfume brand storefront in a single page.
 
-**Live site:** https://gamalelllithy.github.io/savera/
+One page covering the whole brand: a world per scent, the collection, offers, story and a working cart. Products, sizes, prices and offers live in one `BRAND_DATA` object, and the theme and cart persist in the browser.
 
-## Open it
+**Live:** https://gamalelllithy.github.io/savera/
 
-Open `index.html` in a browser, keeping the `assets-savera/` and `assets/`
-folders beside it.
+**Stack:** Plain HTML, CSS and JavaScript. No framework, no build step, no server.
 
-## Data
+**Run it**
 
-Products, sizes, prices and offers live in one `BRAND_DATA` object at the top
-of the script in `index.html`.
+Open `index.html` in a browser, keeping the `assets-savera/` and `assets/` folders beside it.
